@@ -1,8 +1,10 @@
 {
   "repository": "Project-CMCC-M811/android_local_manifests",
-  "revision": "122d381f06d84af372200055857acb3b3faad14f",
+  "revision": "1179937a5e078e1678bc3d76cfa316d903b005a5",
   "manifest": "cm-14.1.xml",
   "local_manifest": "m811-14.1.xml",
   "target": "lineage_m811-userdebug",
-  "kernel_config": "m811_experimental_defconfig"
+  "kernel_config": "m811_experimental_defconfig",
+  "host_tools": "host-tools.json",
+  "kernel_fragment": "m811_p1d.config"
 }

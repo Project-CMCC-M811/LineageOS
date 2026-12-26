@@ -1,0 +1,52 @@
+<!-- source-language: zh-CN -->
+[English](BUILD.en.md) · [14.1 状态](README.md) · [版本锁定](sources.json)
+
+# M811 · LineageOS 14.1 构建说明
+
+**UNOFFICIAL · Experimental · LT7423 v1 曾严重发热。禁止刷写，保持断电。** 本页供离线复核。配套仓尚未成组公开，以下假设已有合法取得的完整源码与输入。此版本未完成整套系统验证。OpenAI Codex 整理。
+
+## 1. 准备工作区
+
+使用隔离的 Linux x86-64 环境、普通用户、区分大小写的文件系统和不含空格的绝对路径。需要 Git、Repo、Git LFS、GNU Make、宿主 C/C++ 与 32 位兼容库、Python 3、e2fsprogs、JDK 8 和 Python 2.7。仅在隔离环境使用旧工具。不要引入密钥、代理信息或旧输出。
+
+- `PINS` 是固定版本的 android_local_manifests 检出。全新 `PLATFORM` 使用 cm-14.1.xml 和 m811-14.1.xml，保留 557 个平台项目、3 个设备项目、5 个链接与 1 个复制映射。核对工作区干净、版本一致、四个 WebView APK 为真实 LFS 内容。不要跟随 Mesa 的 Wine 绝对链接复制系统目录。
+- `TOOLS_CHECKOUT` 独立于平台，按 host-tools.json 准备 AOSP 主机工具。不要对同一路径重复同步。自备有权使用的 M811_01.50.00RPS 原厂 Boot 和稀疏 System，分别设为 `BOOT_IMG` 和 `SYSTEM_IMG`。下列命令在新的 Bash 会话执行一次。必须使用空的目标路径，提取的 14 份输入不可分发。
+
+```bash
+set -euo pipefail
+test "$(git -C "$PINS" rev-parse HEAD)" = 1179937a5e078e1678bc3d76cfa316d903b005a5
+test "$(git -C "$PLATFORM/device/cmcc/m811" rev-parse HEAD)" = cca7464eda416c294f94695966e016dea163821f
+test "$(git -C "$PLATFORM/kernel/cmcc/m811" rev-parse HEAD)" = acbf1ab34d8e05739963e373f3df0db478690aa4
+test "$(git -C "$PLATFORM/vendor/cmcc/m811" rev-parse HEAD)" = b2716ef93324527978e8f1f8cdffda5c4cc9f145
+python3 -B "$PINS/scripts/host_tools.py" "$PLATFORM" --source "$TOOLS_CHECKOUT"
+python3 -B "$PINS/scripts/host_tools.py" "$PLATFORM"
+cd "$PLATFORM"
+inputs="$(dirname "$PWD")/m811-build-inputs"
+python3 -B vendor/cmcc/m811/scripts/prepare.py "$BOOT_IMG" "$SYSTEM_IMG" "$inputs"
+```
+
+## 2. 在同一会话试编
+
+将 `JDK8` 设为 JDK 8 根目录，`LEGACY_BIN` 指向提供 python 2.7 命令的专用目录，`TMPDIR` 指向个人可写的独立临时目录。不要全局替换 Python。构建参数沿用背光修订版的 P1d 附加配置和 P1f 图形设置。严禁使用曾引发启动循环的 P1g 组合。
+
+```bash
+test ! -e "$PWD/out" && test ! -L "$PWD/out" || exit 1
+export JAVA_HOME="$JDK8" ANDROID_JAVA_HOME="$JDK8"
+export PATH="$LEGACY_BIN:$JAVA_HOME/bin:/usr/local/bin:/usr/bin:/bin"
+test "$(python -c 'import sys; print(sys.version_info[0])')" = 2
+test "$(python -c 'import sys; print(sys.version_info[1])')" = 7
+export LC_ALL=C PYTHONDONTWRITEBYTECODE=1
+export TARGET_PRODUCT=lineage_m811 TARGET_BUILD_VARIANT=userdebug
+export TARGET_BUILD_TYPE=release CM_BUILD=m811
+export TARGET_KERNEL_ADDITIONAL_CONFIG=m811_p1d.config
+export OUT_DIR="$PWD/out" NINJA_ARGS="-k 1 -j3"
+export BUILD_NUMBER="m811-dev-$(date +%Y%m%d)"
+export KBUILD_BUILD_USER=m811 KBUILD_BUILD_HOST=offline
+export JACK_SERVER=false JACK_REPOSITORY="$PWD/prebuilts/sdk/tools/jacks"
+export JACK_MAIN_COMMAND="java -Djava.io.tmpdir=$TMPDIR -Dfile.encoding=UTF-8 -XX:+TieredCompilation -XX:ActiveProcessorCount=4 -Xmx3584m"
+make -j4 systemimage bootimage
+```
+
+## 3. 验证边界
+
+输出在 `out/target/product/m811`。检查 Boot 不超过 16 MiB，System 展开后不超过 800 MiB，内核与 44 个模块版本匹配，核对文件系统、SELinux 标签和 Recovery 更新行为。旧打包工具曾出现 ext4 位图尾部问题。构建命令成功不代表镜像可用。保留失败记录并隔离输出。未验证充电和温控，内核命令行仍含 `selinux=0`。不提供安装步骤。
