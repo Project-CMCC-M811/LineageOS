@@ -15,6 +15,6 @@
 
 The [source pins](sources.json) identify an `android_local_manifests` commit and two XML files. Use the matched `vendor/cmcc/m811/README.en.md` to extract authorized stock inputs locally. The target is `lineage_m811-userdebug` with `m811_experimental_defconfig` and `m811_p1d.config`.
 
-The repositories have not been released together. These observations predate the split. The new sources have yet to pass a full build or device tests. No images or installation steps are offered.
+These device observations predate the split. An earlier split revision built once offline. The original System failed its filesystem check. Only a separate repack passed the read-only check. The currently pinned set has not completed a full build or device testing. No images or installation steps are offered.
 
-[Build notes](BUILD.en.md) · [Pinned manifests after publication](https://github.com/Project-CMCC-M811/android_local_manifests/tree/1179937a5e078e1678bc3d76cfa316d903b005a5)
+[Build notes](BUILD.en.md) · [Pinned manifests after publication](https://github.com/Project-CMCC-M811/android_local_manifests/tree/ff4bdb186fe9c51b2ab1e2d99a7fe277ea73e92f)

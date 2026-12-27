@@ -15,6 +15,6 @@
 
 [固定清单](sources.json)指定 `android_local_manifests` 的提交和两份 XML。按其中的组件版本查看 `vendor/cmcc/m811/README.md`，仅在本机提取有权使用的原厂输入。构建目标为 `lineage_m811-userdebug`，内核配置为 `m811_experimental_defconfig` 和 `m811_p1d.config`。
 
-这些仓库尚未成组公开。上述实测来自拆分前的系统。拆分后的源码未完成全量构建或实机验证，不提供镜像或安装步骤。
+上述实测来自拆分前的系统。早期拆分版本完成过一次离线编译。原始 System 文件系统有误，独立重打包后才通过只读检查。当前清单组合未完成全量编译或实机验证。没有镜像或安装步骤。
 
-[构建说明](BUILD.md) · [公开后对应的清单版本](https://github.com/Project-CMCC-M811/android_local_manifests/tree/1179937a5e078e1678bc3d76cfa316d903b005a5)
+[构建说明](BUILD.md) · [公开后对应的清单版本](https://github.com/Project-CMCC-M811/android_local_manifests/tree/ff4bdb186fe9c51b2ab1e2d99a7fe277ea73e92f)

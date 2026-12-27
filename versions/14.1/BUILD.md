@@ -3,7 +3,7 @@
 
 # M811 · LineageOS 14.1 构建说明
 
-**UNOFFICIAL · Experimental · LT7423 v1 曾严重发热。禁止刷写，保持断电。** 本页供离线复核。配套仓尚未成组公开，以下假设已有合法取得的完整源码与输入。此版本未完成整套系统验证。OpenAI Codex 整理。
+**UNOFFICIAL · Experimental · LT7423 v1 曾严重发热。禁止刷写，保持断电。** 本页供离线复核。请先核对各仓固定版本，以下假设已有合法取得的完整源码与输入。此版本未完成整套系统验证。OpenAI Codex 整理。
 
 ## 1. 准备工作区
 
@@ -14,8 +14,8 @@
 
 ```bash
 set -euo pipefail
-test "$(git -C "$PINS" rev-parse HEAD)" = 1179937a5e078e1678bc3d76cfa316d903b005a5
-test "$(git -C "$PLATFORM/device/cmcc/m811" rev-parse HEAD)" = cca7464eda416c294f94695966e016dea163821f
+test "$(git -C "$PINS" rev-parse HEAD)" = ff4bdb186fe9c51b2ab1e2d99a7fe277ea73e92f
+test "$(git -C "$PLATFORM/device/cmcc/m811" rev-parse HEAD)" = eb6115248092569a4c75860e953a0c3678a3ea51
 test "$(git -C "$PLATFORM/kernel/cmcc/m811" rev-parse HEAD)" = acbf1ab34d8e05739963e373f3df0db478690aa4
 test "$(git -C "$PLATFORM/vendor/cmcc/m811" rev-parse HEAD)" = b2716ef93324527978e8f1f8cdffda5c4cc9f145
 python3 -B "$PINS/scripts/host_tools.py" "$PLATFORM" --source "$TOOLS_CHECKOUT"
@@ -50,3 +50,11 @@ make -j4 systemimage bootimage
 ## 3. 验证边界
 
 输出在 `out/target/product/m811`。检查 Boot 不超过 16 MiB，System 展开后不超过 800 MiB，内核与 44 个模块版本匹配，核对文件系统、SELinux 标签和 Recovery 更新行为。旧打包工具曾出现 ext4 位图尾部问题。构建命令成功不代表镜像可用。保留失败记录并隔离输出。未验证充电和温控，内核命令行仍含 `selinux=0`。不提供安装步骤。
+
+## 4. 早期拆分版本的离线检查
+
+2026-12-26 使用产品 6081c3a、清单 122d381 和内核 d88c3f12 编译。原始 System 展开后用 e2fsck -fn 只读检查，返回 4，inode 位图尾部未填充。若复现此错误，保留原件并停用。不要在原件上自动修复。
+
+核验时在临时目录单独编译了主机 make_ext4fs。针对该版本 system/extras/ext4_utils/allocate.c，在分配 inode 位图后，将每组有效位之后至块末的未用位设为 1。只适用于确认每组 inode 数为 8 的倍数且不超过位图容量的情况。用同一份 System 目录与 system_image_info.txt 分别运行原工具和修订工具。原工具输出与构建原件一致。展开对照后只有 7 个块组共 22,260 个字节从 00 变为 ff。修正版只读检查返回 0。若出现其他差异，应停止并调查原因。
+
+仅验证了上述旧配套的结构。当前内核版本号不同，必须重新核对模块。未证明安全启动、温度保护或稳定运行。

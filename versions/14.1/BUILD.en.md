@@ -3,7 +3,7 @@
 
 # M811 · LineageOS 14.1 build notes
 
-**UNOFFICIAL · Experimental · Severe heat on LT7423 v1. Do not flash. Keep the device powered off.** These notes are for offline review. The repositories have not been released together. The steps assume authorized, complete local sources and inputs. This revision has not completed full system validation. Prepared by OpenAI Codex.
+**UNOFFICIAL · Experimental · Severe heat on LT7423 v1. Do not flash. Keep the device powered off.** These notes are for offline review. Check the pinned revisions before building. The steps assume authorized, complete local sources and inputs. This revision has not completed full system validation. Prepared by OpenAI Codex.
 
 ## 1. Prepare the workspace
 
@@ -14,8 +14,8 @@ Use an isolated x86-64 Linux environment, a regular user, a case-sensitive files
 
 ```bash
 set -euo pipefail
-test "$(git -C "$PINS" rev-parse HEAD)" = 1179937a5e078e1678bc3d76cfa316d903b005a5
-test "$(git -C "$PLATFORM/device/cmcc/m811" rev-parse HEAD)" = cca7464eda416c294f94695966e016dea163821f
+test "$(git -C "$PINS" rev-parse HEAD)" = ff4bdb186fe9c51b2ab1e2d99a7fe277ea73e92f
+test "$(git -C "$PLATFORM/device/cmcc/m811" rev-parse HEAD)" = eb6115248092569a4c75860e953a0c3678a3ea51
 test "$(git -C "$PLATFORM/kernel/cmcc/m811" rev-parse HEAD)" = acbf1ab34d8e05739963e373f3df0db478690aa4
 test "$(git -C "$PLATFORM/vendor/cmcc/m811" rev-parse HEAD)" = b2716ef93324527978e8f1f8cdffda5c4cc9f145
 python3 -B "$PINS/scripts/host_tools.py" "$PLATFORM" --source "$TOOLS_CHECKOUT"
@@ -50,3 +50,11 @@ make -j4 systemimage bootimage
 ## 3. Validation limits
 
 Outputs are in `out/target/product/m811`. Check the 16 MiB Boot limit, the 800 MiB expanded System limit, kernel matching for all 44 modules, filesystem consistency, SELinux labels and Recovery update behavior. Old packaging tools have produced incorrect ext4 bitmap padding. A successful command cannot establish image suitability. Preserve failures and isolate outputs. Charging and thermal behavior remain unverified. The kernel command line still includes `selinux=0`. No installation instructions are offered.
+
+## 4. Offline checks on the earlier split revision
+
+The 2026-12-26 trial used product 6081c3a, manifest 122d381 and kernel d88c3f12. Read-only e2fsck -fn returned 4 on the expanded original System because inode bitmap padding was unset. If this occurs, preserve the original and stop using it. Do not auto-repair it in place.
+
+The trial built a separate host make_ext4fs in a temporary directory. In system/extras/ext4_utils/allocate.c, the local change set unused bits after each inode bitmap's valid range to 1 through the end of the block. This assumes an inode count per group divisible by eight and within bitmap capacity. Both packers used the same staged System tree and system_image_info.txt. The unchanged packer matched the original. After expansion, exactly 22,260 bytes changed from 00 to ff across seven block groups. The corrected image returned 0 on the read-only check. Stop and investigate any other difference.
+
+These structural checks apply only to that earlier pair. Recheck every module for the new kernel release. Safe boot, thermal protection and stable operation remain unverified.

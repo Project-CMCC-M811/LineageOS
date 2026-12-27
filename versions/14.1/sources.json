@@ -1,6 +1,6 @@
 {
   "repository": "Project-CMCC-M811/android_local_manifests",
-  "revision": "1179937a5e078e1678bc3d76cfa316d903b005a5",
+  "revision": "ff4bdb186fe9c51b2ab1e2d99a7fe277ea73e92f",
   "manifest": "cm-14.1.xml",
   "local_manifest": "m811-14.1.xml",
   "target": "lineage_m811-userdebug",
