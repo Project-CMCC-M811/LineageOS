@@ -1,10 +1,30 @@
 <!-- source-language: zh-CN -->
 [简体中文](README.md) · [Project-CMCC-M811](https://github.com/Project-CMCC-M811)
 
-# CMCC M811 · LineageOS
+# LineageOS for CMCC M811
 
-**UNOFFICIAL · Experimental · Keep the device powered off. Do not flash.** The upper casing of one LT7423 v1 unit became very hot in ordinary use after reaching the home screen. The cause is unknown. Safe charging and recovery cannot be guaranteed.
+LT7423 V1 · Qualcomm MSM8926
 
-Only [14.1 (Android 7.1.2) test notes and source pins](versions/14.1/README.en.md) are available here. There is no installable package. Other hardware revisions are untested. Use may cause data loss, device damage or loss of connectivity. Never rely on it for important data or emergency calls.
+> **Source only. Do not flash.** Severe heat has halted device testing. No installation package is available.
 
-This independent personal project is unaffiliated with the manufacturers and LineageOS. HanChen initiated and directed the project and tested the device. OpenAI Codex and DeepSeek Flash contributed to the port. OpenAI Codex prepared this page. Thanks to AOSP, LineageOS, Linux, Qualcomm CAF and the LG MSM8226 kernel contributors. Third-party licenses remain in effect. Remove device identifiers and personal information before reporting problems. Fix times and continued support are not guaranteed.
+### Versions
+
+| LineageOS | Android | Status | Resources |
+|---|---|---|---|
+| 14.1 | 7.1.2 | Experimental | [Results and issues](versions/14.1/README.en.md) · [Build notes](versions/14.1/BUILD.en.md) · [Source pins](versions/14.1/sources.json) |
+
+A build predating the split reached the home screen on one unit. A full build of the current source set is pending. Other hardware revisions are untested.
+
+### Source and feedback
+
+- **Source review** · Follow the version’s `sources.json` to the manifest commit, then use the revisions in the manifests. Combining branch tips can yield different results.
+- **System issues** · Include the hardware revision, build and symptoms in [Issues](https://github.com/Project-CMCC-M811/LineageOS/issues). For component development, see the [device page](https://github.com/Project-CMCC-M811).
+- **Privacy** · Remove personal details and device identifiers. Omit raw logs and firmware. Replies, timelines for fixes and continued maintenance are not guaranteed.
+
+Flashing could erase data, prevent boot or damage hardware. Recovery is uncertain. Do not rely on this system for emergency calls or important data.
+
+### Contributors
+
+[正在打電動的寒辰 (ZZDDDD_HanChen)](https://github.com/ZZDDDDHanChen) started the project, helped make decisions and tested the device. OpenAI Codex and DeepSeek Flash contributed to the port. OpenAI Codex prepared the documentation.
+
+Thanks to the contributors to AOSP, LineageOS, Linux, Qualcomm CAF and the LG MSM8226 kernel. Components retain their original licenses. This project is independent of the manufacturers and the LineageOS team.

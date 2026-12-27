@@ -1,20 +1,32 @@
 <!-- source-language: zh-CN -->
-[English](README.en.md) · [Project-CMCC-M811](https://github.com/Project-CMCC-M811)
+[English](README.en.md) · [Project-CMCC-M811](https://github.com/Project-CMCC-M811) · [所有版本](../../README.md)
 
 # LineageOS 14.1 · Android 7.1.2
 
-[返回产品页](../../README.md) · **UNOFFICIAL · Experimental · 严重温升未查明，保持断电，请勿刷写。**
+**UNOFFICIAL · Experimental · 仅源码，无安装包。请勿刷写，样机保持断电。**
 
-## 一台 LT7423 v1（MSM8926）的历史实测
+一台中国移动 M811（LT7423 V1，MSM8926）在正常操作桌面时，摄像头附近明显烫手。原因未明，温控和充电安全尚未验证。其他硬件批次未测。
 
-- 从内置存储启动，完成首次设置并进入桌面，触摸可用。启动完成时将背光设为 102/255 一次，仍不能调光。
-- 曾完成三轮熄屏唤醒。冷启动偶有色偏，局部画面仍有畸变，电源键偶发失效。
-- 充电、温控、待机、通话、移动数据、Wi-Fi、蓝牙、相机及音频均未通过可靠性验证。内核命令行含 `selinux=0`，实际安全状态待核查。
+## 哪个版本进入过桌面？
 
-## 本地源码候选
+| 阶段 | 验证结果 |
+|---|---|
+| 拆仓前的实机版本 | 从内置存储启动，完成首次设置并进入桌面。下表的实测仅适用于这台样机和这个版本。 |
+| 首次拆仓试编 | 离线编译完成，但原始 System 未通过文件系统检查。单独重打包后才通过只读检查。[故障记录](BUILD.md) |
+| 当前固定版本 | 五个仓库可以匿名下载。尚未完成整套编译或实机验证。 |
 
-[固定清单](sources.json)指定 `android_local_manifests` 的提交和两份 XML。按其中的组件版本查看 `vendor/cmcc/m811/README.md`，仅在本机提取有权使用的原厂输入。构建目标为 `lineage_m811-userdebug`，内核配置为 `m811_experimental_defconfig` 和 `m811_p1d.config`。
+## 实机记录
 
-上述实测来自拆分前的系统。早期拆分版本完成过一次离线编译。原始 System 文件系统有误，独立重打包后才通过只读检查。当前清单组合未完成全量编译或实机验证。没有镜像或安装步骤。
+| 项目 | 观察结果 |
+|---|---|
+| 桌面与输入 | 桌面和通知栏滑动流畅，触摸位置准确，振动可用。电源键偶尔失效，遇到过应用停止运行。 |
+| 屏幕 | 曾完成三轮熄屏唤醒。开机完成后一次性设置背光为 102/255，仍不能调光。首次开机曾偏绿，弹窗和列表有畸变，偶有显示异常。 |
+| 电池与充电 | 能显示电量和 USB 充电状态。未验证温度保护、充电安全或待机功耗。 |
+| 连接与多媒体 | 未找到 Wi-Fi 设置和相机应用。通话、移动数据、蓝牙、相机和音频均未确认可用。 |
+| 安全与恢复 | 内核命令行含 `selinux=0`，实际安全状态待核查。尚未验证完整恢复。 |
 
-[构建说明](BUILD.md) · [公开后对应的清单版本](https://github.com/Project-CMCC-M811/android_local_manifests/tree/ff4bdb186fe9c51b2ab1e2d99a7fe277ea73e92f)
+## 从源码开始
+
+[构建说明](BUILD.md)列出主机环境、本地原厂输入和离线检查。按 [sources.json](sources.json) 取得[固定清单](https://github.com/Project-CMCC-M811/android_local_manifests/tree/ff4bdb186fe9c51b2ab1e2d99a7fe277ea73e92f)，再按清单中的版本准备机型、内核和提取工具。仓库不提供原厂文件或安装步骤。
+
+[反馈系统问题](https://github.com/Project-CMCC-M811/LineageOS/issues)前请移除设备标识和个人信息，勿上传原始日志或固件。
