@@ -20,7 +20,7 @@ One CMCC M811 (LT7423 V1, MSM8926) became very hot near the camera during ordina
 
 | Area | Observations |
 |---|---|
-| UI and input | Touch and vibration worked. The power button sometimes failed. The whole screen went black and the device stopped responding during a short test. It recovered on its own. The cause is unknown. |
+| UI and input | Touch and vibration worked. The power button sometimes failed. The lock screen went black and stopped responding. It returned on its own with the wallpaper missing. The cause is unknown. |
 | Display | RGB stride correction cleared distortion in dialogs, Settings lists and the lock transition. The boot animation and wallpaper sometimes showed inverted colors. After wake the wallpaper could turn black while icons remained visible. Brightness control remains unverified. |
 | USB | Declaring accessory support restored Developer options and the USB service. ADB authorization worked. USB host mode is untested. |
 | Wi-Fi | Scanning, joining a 2.4 GHz access point and web browsing worked. Android still reported no internet access. |
@@ -28,6 +28,16 @@ One CMCC M811 (LT7423 V1, MSM8926) became very hot near the camera during ordina
 | Battery and charging | Battery percentage and USB charging indicators appeared. A shared 600 MHz CPU ceiling was used for short trials. Thermal protection, charging safety and sustained use remain unverified. |
 | Other hardware | Calls, mobile data, Bluetooth and camera remain unverified. |
 | Security and recovery | The kernel command line includes `selinux=0`. Effective security state and a full restore remain unverified. |
+
+## Lock screen and playback investigation
+
+| Observation | Evidence so far |
+|---|---|
+| “Android is starting…” with a progress bar | Observed on the first unlock after a cold boot. Android’s temporary home activity, `FallbackHome`, can show the same message after about two seconds while waiting for the launcher. The message alone cannot establish that a reboot occurred. |
+| Wallpaper missing after the lock screen returned | SystemUI can draw its own backdrop or request the system wallpaper. The active path during the incident is unknown. A redraw candidate compiled and passed host simulations. It has not been installed. |
+| Live video keeps buffering | A computer decoded all 90 frames of a six-second silent H.264 control clip at 320×180 and 15 fps. Playback on the phone remains untested. The cause of buffering is unknown. |
+
+HanChen reported the device observations. OpenAI Codex reviewed the system resources and source code. Ten simulated checks covering power, backlight and lock screen state passed. It remains unclear whether the blackout, missing wallpaper and buffering are related.
 
 ## Working with the source
 
