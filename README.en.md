@@ -13,7 +13,7 @@ LT7423 V1 · Qualcomm MSM8926
 |---|---|---|---|
 | 14.1 | 7.1.2 | Experimental | [Results and issues](versions/14.1/README.en.md) · [Build notes](versions/14.1/BUILD.en.md) · [Source pins](versions/14.1/sources.json) |
 
-A build predating the split reached the home screen on one unit. A full build of the current source set is pending. Other hardware revisions are untested.
+One unit reached the home screen. USB debugging and web browsing over Wi-Fi worked in short component trials. Heat and black screen issues remain open. A full build of the current sources and tests on other revisions are pending.
 
 ### Source and feedback
 

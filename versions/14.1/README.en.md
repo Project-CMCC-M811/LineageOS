@@ -11,22 +11,26 @@ One CMCC M811 (LT7423 V1, MSM8926) became very hot near the camera during ordina
 
 | Stage | Evidence |
 |---|---|
-| Before the repository split | Booted from internal storage, completed setup and reached the home screen. The device observations below apply only to this build and unit. |
+| Original device build | Booted from internal storage, completed setup and reached the home screen. |
+| P2 component trials | The same unit ran incremental updates on the original build. The observations below apply only to that combination. |
 | First build after the split | The offline build finished. The original System image failed its filesystem check. Only a separate repack passed the read-only check. [Failure analysis](BUILD.en.md) |
-| Current pinned revisions | All five repositories can be cloned anonymously. A full build and device testing are pending. |
+| Current pinned revisions | Source and build notes only. A full build and device validation are pending. Wi-Fi requires separate integration. |
 
 ## Device observations
 
 | Area | Observations |
 |---|---|
-| UI and input | Home screen and notification shade scrolled smoothly. Touch was accurate and vibration worked. The power button sometimes failed. An app stopped unexpectedly. |
-| Display | Three sleep and wake cycles succeeded. Boot completion set the backlight to 102/255 once. Brightness control was unavailable. A green tint appeared on first boot. Dialogs and lists showed distortion, with occasional visual glitches. |
-| Battery and charging | Battery percentage and USB charging indicators appeared. Thermal protection, charging safety and standby power use are unverified. |
-| Connectivity and media | No Wi-Fi settings or camera app were found. Calls, mobile data, Bluetooth, camera and audio remain unconfirmed. |
+| UI and input | Touch and vibration worked. The power button sometimes failed. The whole screen went black and the device stopped responding during a short test. It recovered on its own. The cause is unknown. |
+| Display | RGB stride correction cleared distortion in dialogs, Settings lists and the lock transition. The boot animation and wallpaper sometimes showed inverted colors. After wake the wallpaper could turn black while icons remained visible. Brightness control remains unverified. |
+| USB | Declaring accessory support restored Developer options and the USB service. ADB authorization worked. USB host mode is untested. |
+| Wi-Fi | Scanning, joining a 2.4 GHz access point and web browsing worked. Android still reported no internet access. |
+| Media | Android listed H.264 and AAC software decoders. Live video kept buffering. Playback, audio output and hardware decoding remain unverified. |
+| Battery and charging | Battery percentage and USB charging indicators appeared. A shared 600 MHz CPU ceiling was used for short trials. Thermal protection, charging safety and sustained use remain unverified. |
+| Other hardware | Calls, mobile data, Bluetooth and camera remain unverified. |
 | Security and recovery | The kernel command line includes `selinux=0`. Effective security state and a full restore remain unverified. |
 
 ## Working with the source
 
-The [build notes](BUILD.en.md) cover host requirements, local stock inputs and offline checks. Use [sources.json](sources.json) to locate the [pinned manifests](https://github.com/Project-CMCC-M811/android_local_manifests/tree/ff4bdb186fe9c51b2ab1e2d99a7fe277ea73e92f), then follow their device, kernel and extractor revisions. No stock files or installation steps are provided.
+The [build notes](BUILD.en.md) cover host requirements, local stock inputs and offline checks. Use [sources.json](sources.json) to locate the [pinned manifests](https://github.com/Project-CMCC-M811/android_local_manifests/tree/fe2d609063d0966f39bc7c8d49f1ceb20a403d6b), then follow their device, kernel and extractor revisions. No stock files or installation steps are provided.
 
 Remove device identifiers and personal information before [reporting system issues](https://github.com/Project-CMCC-M811/LineageOS/issues). Omit raw logs and firmware.

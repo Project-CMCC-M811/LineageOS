@@ -14,8 +14,8 @@
 
 ```bash
 set -euo pipefail
-test "$(git -C "$PINS" rev-parse HEAD)" = ff4bdb186fe9c51b2ab1e2d99a7fe277ea73e92f
-test "$(git -C "$PLATFORM/device/cmcc/m811" rev-parse HEAD)" = eb6115248092569a4c75860e953a0c3678a3ea51
+test "$(git -C "$PINS" rev-parse HEAD)" = fe2d609063d0966f39bc7c8d49f1ceb20a403d6b
+test "$(git -C "$PLATFORM/device/cmcc/m811" rev-parse HEAD)" = 26af6b833aa8b8fb876bfc79b7baea3de29e1dcb
 test "$(git -C "$PLATFORM/kernel/cmcc/m811" rev-parse HEAD)" = acbf1ab34d8e05739963e373f3df0db478690aa4
 test "$(git -C "$PLATFORM/vendor/cmcc/m811" rev-parse HEAD)" = b2716ef93324527978e8f1f8cdffda5c4cc9f145
 python3 -B "$PINS/scripts/host_tools.py" "$PLATFORM" --source "$TOOLS_CHECKOUT"
@@ -23,6 +23,20 @@ python3 -B "$PINS/scripts/host_tools.py" "$PLATFORM"
 cd "$PLATFORM"
 inputs="$(dirname "$PWD")/m811-build-inputs"
 python3 -B vendor/cmcc/m811/scripts/prepare.py "$BOOT_IMG" "$SYSTEM_IMG" "$inputs"
+```
+
+机型树已包含 USB 附件声明、平台软件编解码配置和启动早期的 600 MHz 限频请求。默认构建不包含 [Wi-Fi 试验](https://github.com/Project-CMCC-M811/android_device_cmcc_m811/blob/26af6b833aa8b8fb876bfc79b7baea3de29e1dcb/wifi/README.md)所需的模块、服务和原厂配套。
+
+如需复现短测中的 RGB 行跨度修正，请在同一会话、全新源码树中执行下列命令一次。它会修改一个受 Git 跟踪的平台文件。编译未修改的对照组时跳过这一段。
+
+```bash
+display=hardware/qcom/display-caf/msm8974
+patch="$PLATFORM/device/cmcc/m811/patches/legacy-stride.patch"
+test "$(git -C "$display" rev-parse HEAD)" = 966a222f0a09e69bbdd730ad847bfe1f78fce68a
+test -z "$(git -C "$display" status --porcelain)"
+git -C "$display" apply --check "$patch"
+git -C "$display" apply "$patch"
+git -C "$display" diff --check
 ```
 
 ## 2. 在同一会话试编

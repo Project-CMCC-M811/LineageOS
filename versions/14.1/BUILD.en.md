@@ -14,8 +14,8 @@ Use an isolated x86-64 Linux environment, a regular user, a case-sensitive files
 
 ```bash
 set -euo pipefail
-test "$(git -C "$PINS" rev-parse HEAD)" = ff4bdb186fe9c51b2ab1e2d99a7fe277ea73e92f
-test "$(git -C "$PLATFORM/device/cmcc/m811" rev-parse HEAD)" = eb6115248092569a4c75860e953a0c3678a3ea51
+test "$(git -C "$PINS" rev-parse HEAD)" = fe2d609063d0966f39bc7c8d49f1ceb20a403d6b
+test "$(git -C "$PLATFORM/device/cmcc/m811" rev-parse HEAD)" = 26af6b833aa8b8fb876bfc79b7baea3de29e1dcb
 test "$(git -C "$PLATFORM/kernel/cmcc/m811" rev-parse HEAD)" = acbf1ab34d8e05739963e373f3df0db478690aa4
 test "$(git -C "$PLATFORM/vendor/cmcc/m811" rev-parse HEAD)" = b2716ef93324527978e8f1f8cdffda5c4cc9f145
 python3 -B "$PINS/scripts/host_tools.py" "$PLATFORM" --source "$TOOLS_CHECKOUT"
@@ -23,6 +23,20 @@ python3 -B "$PINS/scripts/host_tools.py" "$PLATFORM"
 cd "$PLATFORM"
 inputs="$(dirname "$PWD")/m811-build-inputs"
 python3 -B vendor/cmcc/m811/scripts/prepare.py "$BOOT_IMG" "$SYSTEM_IMG" "$inputs"
+```
+
+The device tree includes USB accessory support, platform software codec declarations and an early 600 MHz CPU ceiling request. Wi-Fi remains a [separate experiment](https://github.com/Project-CMCC-M811/android_device_cmcc_m811/blob/26af6b833aa8b8fb876bfc79b7baea3de29e1dcb/wifi/README.en.md). The default build omits its module, services and stock dependencies.
+
+To include the RGB stride correction from the trial, run this block once in the same shell on a fresh tree. It changes one tracked platform file. Skip this block for the unpatched control build.
+
+```bash
+display=hardware/qcom/display-caf/msm8974
+patch="$PLATFORM/device/cmcc/m811/patches/legacy-stride.patch"
+test "$(git -C "$display" rev-parse HEAD)" = 966a222f0a09e69bbdd730ad847bfe1f78fce68a
+test -z "$(git -C "$display" status --porcelain)"
+git -C "$display" apply --check "$patch"
+git -C "$display" apply "$patch"
+git -C "$display" diff --check
 ```
 
 ## 2. Trial build in the same shell
